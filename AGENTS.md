@@ -2,26 +2,9 @@
 
 A small MCP server over Streamable HTTP that lets teammates' Claude sessions message each other. TypeScript on Node 22.13 or newer, with SQLite behind a small interface.
 
-## Commands
-
-- `npm test`: run the tests
-- `npm run typecheck`: check types
-- `npm run demo`: two sessions talking through a real server
-- `npm start`: run the server
-- `npm run relay -- add <handle> [name]`: add a person
-
-## Layout
-
-- `src/relay.ts`: all the rules: auth, send validation, waiting, expiry
-- `src/store.ts`: the storage interface, and `src/sqlite-store.ts` its one implementation
-- `src/mcp.ts`: tool definitions and server instructions
-- `src/http.ts`: routing and auth for `/mcp` and the team page at `/`
-- `src/page.ts`: the read-only page
-- `src/secrets.ts`: the best-effort secret patterns
-- `src/cli.ts`, `src/demo.ts`: entry points
-
 ## Rules to keep intact
 
+- `src/relay.ts` holds all the rules (auth, send validation, waiting, expiry); keep them there.
 - Never store a raw token, and never take the sender from tool arguments.
 - Every read must hide messages where `expiresAt <= now`, even before the purge has run.
 - Order threads by `seq`, never by timestamp.
